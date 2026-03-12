@@ -1,0 +1,26 @@
+<div class="p-10 max-w-6xl mx-auto">
+  <h1 class="text-5xl font-bold mb-12">Dashboard</h1>
+
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+    <div *ngFor="let meal of meals" class="border border-black p-6 min-h-[400px] flex flex-col justify-between">
+      <span class="font-bold text-blue-400 text-xs tracking-widest">{{ meal }}</span>
+      
+      <div class="my-4 flex-grow">
+        <label class="block text-xs font-bold uppercase mb-2">Select a Recipe</label>
+        <select #recipeSelect class="w-full border border-black p-2 outline-none focus:ring-1 focus:ring-black bg-white">
+          <option value="" disabled selected>Choose recipe...</option>
+          <option *ngFor="let r of recipes" [value]="r.id">{{ r.title }}</option>
+        </select>
+      </div>
+      
+      <div class="space-y-2">
+        <button (click)="schedule(recipeSelect.value, meal)" class="w-full border border-black py-3 font-bold uppercase text-xs transition hover:bg-black hover:text-white">
+          SCHEDULE MEAL
+        </button>
+        <button routerLink="/recipes" class="w-full border border-black py-3 font-bold uppercase text-xs transition hover:bg-gray-100">
+          VIEW RECIPE DETAILS
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

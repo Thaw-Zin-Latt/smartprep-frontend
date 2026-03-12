@@ -1,0 +1,22 @@
+<div class="max-w-4xl mx-auto p-10">
+  <h1 class="text-4xl font-bold text-center mb-10">Grocery List</h1>
+  
+  <div class="space-y-6 border-l border-r border-black p-8">
+    
+    <div *ngFor="let cat of categories" class="border border-black p-6">
+      <h3 class="font-bold text-blue-900 text-xs mb-4 uppercase tracking-widest">{{ cat.name }}</h3>
+      
+      <div *ngFor="let item of cat.items" class="flex items-center space-x-4 border-b border-gray-100 py-3 last:border-0">
+        <input type="checkbox" [checked]="item.done" (change)="toggleItem(item)" class="w-5 h-5 border-black accent-black cursor-pointer">
+        <span class="text-gray-600 font-medium" [class.line-through]="item.done" [class.opacity-50]="item.done">
+          {{ item.name }}
+        </span>
+      </div>
+    </div>
+    
+    <button (click)="saveProgress()" class="w-full border border-black p-4 font-bold uppercase hover:bg-black hover:text-white transition mt-6">
+      SAVE PROGRESS
+    </button>
+
+  </div>
+</div>

@@ -1,0 +1,21 @@
+<div class="max-w-md mx-auto mt-20 p-8 border border-black">
+  <h1 class="text-3xl font-bold mb-6 text-center">Register</h1>
+  
+  <form #registerForm="ngForm" (ngSubmit)="register()">
+    <div class="mb-4">
+      <label class="block text-xs font-bold uppercase mb-2">Email</label>
+      <input type="email" name="email" [(ngModel)]="email" required email class="w-full border border-black p-3 outline-none focus:ring-1 focus:ring-black">
+    </div>
+    
+    <div class="mb-6">
+      <label class="block text-xs font-bold uppercase mb-2">Password</label>
+      <input type="password" name="password" [(ngModel)]="password" required minlength="6" class="w-full border border-black p-3 outline-none focus:ring-1 focus:ring-black">
+    </div>
+    
+    <button type="submit" [disabled]="registerForm.invalid" class="w-full border border-black bg-black text-white font-bold uppercase p-4 hover:bg-gray-800 disabled:bg-gray-300 disabled:cursor-not-allowed transition">
+      Create Account
+    </button>
+  </form>
+  
+  <p class="mt-4 text-center text-sm">Already have an account? <span (click)="goToLogin()" class="underline font-bold cursor-pointer hover:text-gray-600">Log in</span></p>
+</div>

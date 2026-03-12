@@ -1,0 +1,23 @@
+<div class="max-w-4xl mx-auto p-10">
+  <h1 class="text-4xl font-bold mb-10 border-b border-black pb-4">Profile</h1>
+  
+  <section class="mb-10">
+    <h2 class="font-bold text-lg mb-6">General Preferences</h2>
+    <div class="space-y-4">
+      <div *ngFor="let pref of preferences" class="flex justify-between items-center border border-black p-4">
+        <span class="font-mono uppercase">{{ pref.name }}</span>
+        <input type="checkbox" [(ngModel)]="pref.enabled" class="w-6 h-6 border-black accent-black">
+      </div>
+    </div>
+  </section>
+
+  <div class="border border-black p-10 text-center mb-10">
+    <p class="font-mono text-gray-500 mb-4">Other Allergies</p>
+    <button class="font-bold underline uppercase">Add custom restriction</button>
+  </div>
+
+  <div class="flex space-x-4">
+    <button (click)="save()" class="flex-1 border border-black p-4 font-bold hover:bg-black hover:text-white transition">SAVE</button>
+    <button (click)="cancel()" class="flex-1 border border-black p-4 font-bold hover:bg-gray-100 transition">Cancel Changes</button>
+  </div>
+</div>

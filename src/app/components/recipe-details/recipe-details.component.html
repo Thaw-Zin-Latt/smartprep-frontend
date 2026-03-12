@@ -1,0 +1,62 @@
+<div class="p-10 max-w-6xl mx-auto">
+  <h1 class="text-4xl font-bold mb-10">Recipe Portion Calculator</h1>
+
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+    <div class="space-y-8">
+      <div class="border border-black p-6">
+        <h2 class="text-xs font-bold text-blue-400 tracking-widest uppercase mb-4">Configuration</h2>
+        
+        <div class="space-y-4">
+          <div>
+            <label class="block text-xs font-bold uppercase mb-1">Select Recipe</label>
+            <select [(ngModel)]="selectedRecipeId" (ngModelChange)="loadRecipe($event)" class="w-full border border-black p-2 outline-none focus:ring-1 focus:ring-black bg-white">
+              <option *ngFor="let r of recipes" [value]="r.id">{{ r.title }}</option>
+            </select>
+          </div>
+          
+          <div>
+            <label class="block text-xs font-bold uppercase mb-1">Base Servings</label>
+            <input type="number" [(ngModel)]="baseServings" readonly class="w-full border border-black p-2 bg-gray-100 outline-none">
+          </div>
+
+          <div class="pt-4 border-t border-black">
+            <label class="block text-xs font-bold uppercase mb-1">Target Servings</label>
+            <input type="number" [(ngModel)]="targetServings" class="w-full border border-black p-2 outline-none focus:ring-1 focus:ring-black">
+          </div>
+        </div>
+      </div>
+
+      <img *ngIf="selectedRecipeId" [src]="'/recipe-' + selectedRecipeId + '.jpg'" alt="Recipe Image" class="border border-black h-64 w-full object-cover">
+    </div>
+
+    <div class="md:col-span-2">
+      <div class="border border-black flex flex-col h-full">
+        <div class="border-b border-black p-4">
+          <h2 class="font-bold text-lg uppercase tracking-widest">Adjusted Ingredients</h2>
+        </div>
+        
+        <div class="flex-grow p-6">
+          <ul class="space-y-4">
+            <li *ngFor="let item of ingredients" class="flex justify-between border-b border-gray-100 pb-2">
+              <span>{{ item.name }}</span>
+              <span class="font-mono">{{ getScaledQuantity(item.quantity) }} {{ item.unit }}</span>
+            </li>
+          </ul>
+        </div>
+
+        <button class="border-t border-black p-4 text-xs font-bold uppercase hover:bg-gray-100 transition">
+          + Add Ingredient
+        </button>
+      </div>
+
+      <div class="flex space-x-4 mt-8">
+        <button class="flex-grow border border-black p-4 font-bold uppercase hover:bg-black hover:text-white transition">
+          Export Shopping List
+        </button>
+        <button class="border border-black px-8 py-4 font-bold uppercase hover:bg-gray-100 transition">
+          Share
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
